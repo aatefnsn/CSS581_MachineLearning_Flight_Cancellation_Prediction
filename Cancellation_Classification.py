@@ -324,18 +324,18 @@ from xgboost import XGBClassifier
 from xgboost.sklearn import XGBClassifier # sklearn wrapper for XGBoost
 from xgboost.sklearn import XGBRegressor
 
-param_grid = {'eta': [0.1, 0.15, 0.2]}#, 'max_depth': [None, 3, 7, 10]}
-XGB = XGBClassifier(eval_metric='auc', objective='binary:logistic')
-grid = GridSearchCV(estimator=XGB, param_grid=param_grid, cv=3, n_jobs=-1)
-grid_result = grid.fit(X_train, y_train)
-filename = 'XGB_Cancellation_RoC_AUC_XGB_model.pickle'
-pickle.dump(grid, open(filename, 'wb'))
-print("XGB RoC_AUC Scoring Best: %f using %s" % (grid_result.best_score_, grid_result.best_params_))
-y_pred = grid.predict(X_test)
-print(confusion_matrix(y_test, y_pred))
-print('RoC_AUC of XGB classifier on training set: {:.5f}'.format(grid.score(X_train, y_train)))
-print('RoC_AUC of XGB classifier on test set: {:.5f}'.format(grid.score(X_test, y_test)))
-print('RoC_AUC of XGB Classification Report \n', classification_report(y_test, y_pred))
+# param_grid = {'eta': [0.1, 0.15, 0.2]}#, 'max_depth': [None, 3, 7, 10]}
+# XGB = XGBClassifier(eval_metric='auc', objective='binary:logistic')
+# grid = GridSearchCV(estimator=XGB, param_grid=param_grid, cv=3, n_jobs=-1)
+# grid_result = grid.fit(X_train, y_train)
+# filename = 'XGB_Cancellation_RoC_AUC_XGB_model.pickle'
+# pickle.dump(grid, open(filename, 'wb'))
+# print("XGB RoC_AUC Scoring Best: %f using %s" % (grid_result.best_score_, grid_result.best_params_))
+# y_pred = grid.predict(X_test)
+# print(confusion_matrix(y_test, y_pred))
+# print('RoC_AUC of XGB classifier on training set: {:.5f}'.format(grid.score(X_train, y_train)))
+# print('RoC_AUC of XGB classifier on test set: {:.5f}'.format(grid.score(X_test, y_test)))
+# print('RoC_AUC of XGB Classification Report \n', classification_report(y_test, y_pred))
 ############################################################################################################################################
 
 from sklearn.tree import DecisionTreeClassifier
@@ -345,36 +345,100 @@ criterion = ['gini', 'entropy']
 splitter = ['best', 'random']
 presort = [True, False]
 
-param_grid = dict(criterion=criterion, splitter=splitter, presort=presort)
-grid = GridSearchCV(estimator=clf, param_grid=param_grid, cv=3, n_jobs=-1, scoring='roc_auc')
-grid_result = grid.fit(X_train, y_train)
-filename = 'DT_Cancellation_RoC_AUC_DT_model.pickle'
-pickle.dump(grid, open(filename, 'wb'))
-print("DT ROC_AUC Scoring Best: %f using %s" % (grid_result.best_score_, grid_result.best_params_))
-y_pred = grid.predict(X_test)
-print(confusion_matrix(y_test, y_pred))
-print('ROC_AUC of DT classifier on training set: {:.5f}'.format(grid.score(X_train, y_train)))
-print('ROC_AUC of DT classifier on test set: {:.5f}'.format(grid.score(X_test, y_test)))
-print("ROC_AUC of DT Classification Report \n", classification_report(y_test, y_pred))
+# param_grid = dict(criterion=criterion, splitter=splitter, presort=presort)
+# grid = GridSearchCV(estimator=clf, param_grid=param_grid, cv=3, n_jobs=-1, scoring='roc_auc')
+# grid_result = grid.fit(X_train, y_train)
+# filename = 'DT_Cancellation_RoC_AUC_DT_model.pickle'
+# pickle.dump(grid, open(filename, 'wb'))
+# print("DT ROC_AUC Scoring Best: %f using %s" % (grid_result.best_score_, grid_result.best_params_))
+# y_pred = grid.predict(X_test)
+# print(confusion_matrix(y_test, y_pred))
+# print('ROC_AUC of DT classifier on training set: {:.5f}'.format(grid.score(X_train, y_train)))
+# print('ROC_AUC of DT classifier on test set: {:.5f}'.format(grid.score(X_test, y_test)))
+# print("ROC_AUC of DT Classification Report \n", classification_report(y_test, y_pred))
+#
+# grid = GridSearchCV(estimator=clf, param_grid=param_grid, cv=3, n_jobs=-1, scoring='accuracy')
+# grid_result = grid.fit(X_train, y_train)
+# filename = 'DT_Cancellation_Accuracy_DT_model.pickle'
+# pickle.dump(grid, open(filename, 'wb'))
+# print("DT Accuracy Scoring Best: %f using %s" % (grid_result.best_score_, grid_result.best_params_))
+# y_pred = grid.predict(X_test)
+# print(confusion_matrix(y_test, y_pred))
+# print('Accuracy of DT classifier on training set: {:.5f}'.format(grid.score(X_train, y_train)))
+# print('Accuracy of DT classifier on test set: {:.5f}'.format(grid.score(X_test, y_test)))
+# print('Accuracy of DT Classification Report \n', classification_report(y_test, y_pred))
 
-grid = GridSearchCV(estimator=clf, param_grid=param_grid, cv=3, n_jobs=-1, scoring='accuracy')
-grid_result = grid.fit(X_train, y_train)
-filename = 'DT_Cancellation_Accuracy_DT_model.pickle'
-pickle.dump(grid, open(filename, 'wb'))
-print("DT Accuracy Scoring Best: %f using %s" % (grid_result.best_score_, grid_result.best_params_))
-y_pred = grid.predict(X_test)
-print(confusion_matrix(y_test, y_pred))
-print('Accuracy of DT classifier on training set: {:.5f}'.format(grid.score(X_train, y_train)))
-print('Accuracy of DT classifier on test set: {:.5f}'.format(grid.score(X_test, y_test)))
-print('Accuracy of DT Classification Report \n', classification_report(y_test, y_pred))
+############################################################################################################################################
+
+from sklearn.neural_network import MLPClassifier
+MLP = MLPClassifier(random_state=1)
+#, hidden_layer_sizes=(5, 2)
+#alpha=1e-5,
+activation = ['tanh', 'relu']
+#activation = ['tanh']
+hidden_layer_sizes = [(50,50,50), (50,100,50), (100,)]
+solver = ['adam', 'sgd']
+#solver = ['adam']
+alpha = [0.1]
+max_iter = [100]
+n_iter_no_change = [50]
+learning_rate = ['constant', 'adaptive']
+#learning_rate = ['constant']
+early_stopping = [True]
+scores = ['roc_auc', 'accuracy']
+
+# param_grid = dict(hidden_layer_sizes =hidden_layer_sizes, solver=solver, alpha=alpha, n_iter_no_change=n_iter_no_change, learning_rate=learning_rate, max_iter=max_iter, early_stopping=early_stopping)
+#
+# grid = GridSearchCV(estimator=MLP, param_grid=param_grid, cv=3, n_jobs=-1, scoring='roc_auc')
+# grid_result = grid.fit(X_train, y_train)
+# filename = 'MLP_Cancellation_RoC_AUC_MLP_model.pickle'
+# pickle.dump(grid, open(filename, 'wb'))
+# print("MLP ROC_AUC Scoring Best: %f using %s" % (grid_result.best_score_, grid_result.best_params_))
+# y_pred = grid.predict(X_test)
+# print(confusion_matrix(y_test, y_pred))
+# print('ROC_AUC of MLP classifier on training set: {:.5f}'.format(grid.score(X_train, y_train)))
+# print('ROC_AUC of MLP classifier on test set: {:.5f}'.format(grid.score(X_test, y_test)))
+# print("ROC_AUC of MLP Classification Report \n", classification_report(y_test, y_pred))
+#
+# grid = GridSearchCV(estimator=MLP, param_grid=param_grid, cv=3, n_jobs=-1, scoring='accuracy')
+# grid_result = grid.fit(X_train, y_train)
+# filename = 'MLP_Cancellation_Accuracy_MLP_model.pickle'
+# pickle.dump(grid, open(filename, 'wb'))
+# print("MLP Accuracy Scoring Best: %f using %s" % (grid_result.best_score_, grid_result.best_params_))
+# y_pred = grid.predict(X_test)
+# print(confusion_matrix(y_test, y_pred))
+# print('Accuracy of MLP classifier on training set: {:.5f}'.format(grid.score(X_train, y_train)))
+# print('Accuracy of MLP classifier on test set: {:.5f}'.format(grid.score(X_test, y_test)))
+# print('Accuracy of MLP Classification Report \n', classification_report(y_test, y_pred))
 
 ############################################################################################################################################
 
 from sklearn.neighbors import KNeighborsClassifier
-knn = KNeighborsClassifier()
-knn.fit(X_train, y_train)
-print('Accuracy of K-NN classifier on training set: {:.5f}'.format(knn.score(X_train, y_train)))
-print('Accuracy of K-NN classifier on test set: {:.5f}'.format(knn.score(X_test, y_test)))
+knn = KNeighborsClassifier(algorithm='auto')
+n_neighbors=[5, 10]
+param_grid = dict(n_neighbors=n_neighbors)
+
+grid = GridSearchCV(estimator=knn, param_grid=param_grid, cv=3, n_jobs=-1, scoring='roc_auc')
+grid_result = grid.fit(X_train, y_train)
+filename = 'KNN_Cancellation_RoC_AUC_KNN_model.pickle'
+pickle.dump(grid, open(filename, 'wb'))
+print("KNN ROC_AUC Scoring Best: %f using %s" % (grid_result.best_score_, grid_result.best_params_))
+y_pred = grid.predict(X_test)
+print(confusion_matrix(y_test, y_pred))
+print('ROC_AUC of KNN classifier on training set: {:.5f}'.format(grid.score(X_train, y_train)))
+print('ROC_AUC of KNN classifier on test set: {:.5f}'.format(grid.score(X_test, y_test)))
+print("ROC_AUC of KNN Classification Report \n", classification_report(y_test, y_pred))
+
+grid = GridSearchCV(estimator=knn, param_grid=param_grid, cv=3, n_jobs=-1, scoring='accuracy')
+grid_result = grid.fit(X_train, y_train)
+filename = 'KNN_Cancellation_Accuracy_MLP_model.pickle'
+pickle.dump(grid, open(filename, 'wb'))
+print("MLP Accuracy Scoring Best: %f using %s" % (grid_result.best_score_, grid_result.best_params_))
+y_pred = grid.predict(X_test)
+print(confusion_matrix(y_test, y_pred))
+print('Accuracy of KNN classifier on training set: {:.5f}'.format(grid.score(X_train, y_train)))
+print('Accuracy of KNN classifier on test set: {:.5f}'.format(grid.score(X_test, y_test)))
+print('Accuracy of KNN Classification Report \n', classification_report(y_test, y_pred))
 
 
 ############################################################################################################################################
@@ -392,6 +456,7 @@ gnb.fit(X_train, y_train)
 print('Accuracy of GNB classifier on training set: {:.5f}'.format(gnb.score(X_train, y_train)))
 print('Accuracy of GNB classifier on test set: {:.5f}'.format(gnb.score(X_test, y_test)))
 ############################################################################################################################################
+
 
 
 ############################################################################################################################################
